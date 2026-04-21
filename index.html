@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sen 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff9ecb, #ffc1e3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* контейнер */
+.container {
+    text-align: center;
+    z-index: 2;
+    width: 80%;
+}
+
+/* фото */
+.photo {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 6px solid white;
+    object-fit: cover;
+    box-shadow: 0 0 40px rgba(255,255,255,0.7);
+    animation: float 3s ease-in-out infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+/* поэма */
+.poem {
+    color: white;
+    font-size: 18px;
+    line-height: 1.8;
+    text-shadow: 0 0 10px #ff69b4;
+    white-space: pre-line;
+    margin-bottom: 20px;
+}
+
+/* кнопка */
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: #ff4da6;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff69b4;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* hearts */
+.heart {
+    position: absolute;
+    top: -10px;
+    color: pink;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ФОТО -->
+    <img src="https://files.catbox.moe/trwa5g.jpeg" class="photo">
+
+    <!-- ПОЭМА -->
+    <div class="poem">
+Дәл өзіңдей қайдан ұқсын қайғымды ел,
+Ғашық көңіл мәңгі жасыл айдын көл.
+Ғашықтықпен өткен күндер ғана өмір,
+Ал қалғаны жай күндер.
+
+Көлмен көлдей, таумен таудай теңдесе,
+Белдесуге талап қылдым мен неше.
+Елу бір жыл ғашық болдым Қорланға,
+Елу бір жыл өмір сүрдім, ендеше.
+    </div>
+
+    <!-- МУЗЫКА -->
+    <audio id="music" src="https://files.catbox.moe/iwiwon.mp3"></audio>
+
+    <button onclick="playMusic()">▶ Музыка қосу</button>
+</div>
+
+<script>
+function playMusic() {
+    document.getElementById("music").play();
+}
+
+/* жүрек жауу */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
